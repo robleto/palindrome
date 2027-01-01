@@ -11,9 +11,27 @@ const sairaCondensed = Saira_Condensed({
 	weight: ["400", "500", "600", "700", "800", "900"], // Choose the weights you need
 });
 
+const title = "Is Today a Palindrome?";
+const description = "Check if today's date is a palindrome.";
+
 export const metadata: Metadata = {
-	title: "Is Today a Palindrome?",
-	description: "Check if today's date is a palindrome.",
+	// Makes the share image URL absolute, which social platforms require.
+	metadataBase: new URL("https://palindrome.today"),
+	title,
+	description,
+	// The image itself comes from app/opengraph-image.png.
+	openGraph: {
+		title,
+		description,
+		url: "/",
+		siteName: title,
+		type: "website",
+	},
+	twitter: {
+		card: "summary_large_image",
+		title,
+		description,
+	},
 };
 
 export default function RootLayout({
